@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 </head>
-<body>
+<body class="show-ai-use">
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,14 +64,15 @@
     color: var(--muted);
     font-size: 11px;
   }
-  .publication-list > li.ai-main-results > span:first-child,
-  .publication-list > li.ai-mostly-generated > span:first-child {
+  .publication-list > li.ai-technical-lemmas > span:first-child,
+  .publication-list > li.ai-main-ideas > span:first-child {
     display: inline-flex;
     align-items: center;
+    align-self: start;
     gap: 7px;
     white-space: nowrap;
   }
-  .publication-list > li.ai-main-results > span:first-child::after {
+  .publication-list > li.ai-technical-lemmas > span:first-child::after {
     content: "";
     width: 13px;
     height: 13px;
@@ -79,7 +80,7 @@
     background: url("./bot.svg") center / 13px 13px no-repeat;
     opacity: 0.76;
   }
-  .publication-list > li.ai-mostly-generated > span:first-child::after {
+  .publication-list > li.ai-main-ideas > span:first-child::after {
     content: "";
     width: 27px;
     height: 13px;
@@ -104,18 +105,18 @@
     display: inline-flex;
     align-items: center;
   }
-  .ai-legend-item { gap: 7px; white-space: nowrap; }
-  .ai-legend-icons { gap: 1px; }
+  .ai-legend-item { gap: 7px; min-width: 0; }
+  .ai-legend-icons { gap: 1px; flex-shrink: 0; }
   .ai-legend img {
     display: block;
     width: 14px;
     height: 14px;
     opacity: 0.76;
   }
-  /* Add class="show-ai-use" to <body> to restore the legend and paper markers. */
+  /* Remove class="show-ai-use" from <body> to hide the legend and paper markers. */
   body:not(.show-ai-use) .ai-legend,
-  body:not(.show-ai-use) .publication-list > li.ai-main-results > span:first-child::after,
-  body:not(.show-ai-use) .publication-list > li.ai-mostly-generated > span:first-child::after {
+  body:not(.show-ai-use) .publication-list > li.ai-technical-lemmas > span:first-child::after,
+  body:not(.show-ai-use) .publication-list > li.ai-main-ideas > span:first-child::after {
     display: none;
   }
   header nav { flex-wrap: wrap; }
@@ -309,17 +310,40 @@
 
       <div id="selected-publication-ai-legend" class="ai-legend" aria-label="AI usage legend">
         <span class="ai-legend-label">AI use:</span>
-        <span class="ai-legend-item" title="Assisted with main results." aria-label="One robot: Assisted with main results.">
+        <span class="ai-legend-item" title="Minor usage on technical lemmas." aria-label="One robot: Minor usage on technical lemmas.">
           <span class="ai-legend-icons" aria-hidden="true"><img src="./bot.svg" alt=""></span>
-          <span>Assisted with main results.</span>
+          <span>Minor usage on technical lemmas.</span>
         </span>
-        <span class="ai-legend-item" title="Mostly AI generated." aria-label="Two robots: Mostly AI generated.">
+        <span class="ai-legend-item" title="AI contributed main ideas." aria-label="Two robots: AI contributed main ideas.">
           <span class="ai-legend-icons" aria-hidden="true"><img src="./bot.svg" alt=""><img src="./bot.svg" alt=""></span>
-          <span>Mostly AI generated.</span>
+          <span>AI contributed main ideas.</span>
         </span>
       </div>
 
       <ol class="publication-list" aria-describedby="selected-publication-ai-legend" style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column;">
+
+        <li class="ai-technical-lemmas" style="display:grid; grid-template-columns:64px 1fr; gap:28px; padding:22px 0; border-top:1px solid var(--border2);">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint); padding-top:5px;" role="img" aria-label="2026. One robot: Minor usage on technical lemmas." title="AI use: Minor usage on technical lemmas.">2026</span>
+          <div>
+            <div style="font-size:20px; line-height:1.4;"><em>A simple approach to the complexity of mean field Ising spin glasses</em></div>
+            <div style="font-size:16px; color:var(--text); margin-top:5px;">with <a target="_blank" rel="noopener" href="https://benjaminmckenna.com/" style="color:var(--text); text-decoration:none; border-bottom:1px dotted var(--dotted);" style-hover="color:var(--accent); border-bottom-color:var(--accent);">Benjamin McKenna</a></div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--meta); margin-top:9px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+              <span style="color:var(--text);">preprint, 2026</span>
+              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08374" style="text-decoration:none; color:var(--accent); border:1px solid var(--accentborder); border-radius:2px; padding:2px 8px;" style-hover="background:var(--arxivhover);">arXiv:2611.08374</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="ai-main-ideas" style="display:grid; grid-template-columns:64px 1fr; gap:28px; padding:22px 0; border-top:1px solid var(--border2);">
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint); padding-top:5px;" role="img" aria-label="2026. Two robots: AI contributed main ideas." title="AI use: AI contributed main ideas.">2026</span>
+          <div>
+            <div style="font-size:20px; line-height:1.4;"><em>Approximate counting for mixed p&#8209;spin glasses in weak external fields via cluster expansion</em></div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--meta); margin-top:9px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+              <span style="color:var(--text);">preprint, 2026</span>
+              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.37630" style="text-decoration:none; color:var(--accent); border:1px solid var(--accentborder); border-radius:2px; padding:2px 8px;" style-hover="background:var(--arxivhover);">arXiv:2610.37630</a>
+            </div>
+          </div>
+        </li>
 
         <li style="display:grid; grid-template-columns:64px 1fr; gap:28px; padding:22px 0; border-top:1px solid var(--border2);">
           <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint); padding-top:5px;">2026</span>
@@ -365,18 +389,6 @@
             <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--meta); margin-top:9px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
               <span style="color:var(--text);">to appear, <a target="_blank" rel="noopener" href="https://imstat.org/journals-and-publications/annals-of-statistics/annals-of-statistics-future-papers/" style="font-style:italic; font-family:'Newsreader',serif; font-size:15px; color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--dotted);" style-hover="border-bottom-color:var(--accent);">Annals of Statistics</a></span>
               <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.10760" style="text-decoration:none; color:var(--accent); border:1px solid var(--accentborder); border-radius:2px; padding:2px 8px;" style-hover="background:var(--arxivhover);">arXiv:2406.10760</a>
-            </div>
-          </div>
-        </li>
-
-        <li style="display:grid; grid-template-columns:64px 1fr; gap:28px; padding:22px 0; border-top:1px solid var(--border2);">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint); padding-top:5px;">2024</span>
-          <div>
-            <div style="font-size:20px; line-height:1.4;"><em>Central limit theorem of overlap for the mean field Ghatak&#8211;Sherrington model</em></div>
-            <div style="font-size:16px; color:var(--text); margin-top:5px;">with <a target="_blank" rel="noopener" href="https://www.researchgate.net/scientific-contributions/Yueqi-Sheng-2133640586" style="color:var(--text); text-decoration:none; border-bottom:1px dotted var(--dotted);" style-hover="color:var(--accent); border-bottom-color:var(--accent);">Yueqi Sheng</a></div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--meta); margin-top:9px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
-              <span style="color:var(--text);"><a target="_blank" rel="noopener" href="https://doi.org/10.1063/5.0213436" style="font-style:italic; font-family:'Newsreader',serif; font-size:15px; color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--dotted);" style-hover="border-bottom-color:var(--accent);">J. Math. Phys.</a> 65.10 (2024) 103302</span>
-              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2312.15774" style="text-decoration:none; color:var(--accent); border:1px solid var(--accentborder); border-radius:2px; padding:2px 8px;" style-hover="background:var(--arxivhover);">arXiv:2312.15774</a>
             </div>
           </div>
         </li>
